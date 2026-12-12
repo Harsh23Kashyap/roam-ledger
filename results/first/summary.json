@@ -1,0 +1,10 @@
+{
+  "scenarios": 96,
+  "strongest_two_losses": 37,
+  "expanded_losses": 10,
+  "expanded_vs_budget": [
+    46,
+    5
+  ],
+  "largest_top2_gap": 88.84119206843911
+}

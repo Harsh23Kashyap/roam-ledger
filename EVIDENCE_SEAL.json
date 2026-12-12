@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "PROTOCOL.md": "16957872828d354539654f1c752057b2bd00efafe4df59e81694b56abb05f6cb",
+    "READING.md": "f680ccbe4814832c83c0e9c566e02ff1519b8d14fc591d40c92740352a4d0386",
+    "PAPER_SOURCE.json": "a8dcca6ccd2de9236920d69ff4ae9c4508507fd87a187a051b1a583ae41c6746",
+    "study/run.py": "9a4c37c0c21345d0039d1af6d4a2c3a5d2675e03e61e496bb1508989d320d9de",
+    "study/check.py": "35961fdc8f7dc1e3f96cc850b2360476e6ebc0a2028cdf2a92a4a93a0059116c",
+    "results/first/records.json": "2c07008b67eb3faddce234aea2c8caf4d0f1c3c526091bf5ff563a0ac2c9c8f1",
+    "results/first/summary.json": "cb3a6d51ba4ba2b862d46e5cc9d019d30bf909a07117017d4a8349a625e6de7b",
+    "results/fresh-comparison.json": "f99d396cc120cb506b84337b474ae24c15790c3c8fa279c59580625bbab21b9f"
+  }
+}

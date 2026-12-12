@@ -1,0 +1,8 @@
+{
+  "state": "pass",
+  "files": [
+    "records.json",
+    "summary.json"
+  ],
+  "all_bytes_equal": true
+}

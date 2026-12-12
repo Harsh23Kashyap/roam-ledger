@@ -1,0 +1,7 @@
+# Association pruning in a declared Gaussian special case
+
+All96 authored scenarios and69,984 complete assignments were evaluated. Strongest-two-link pruning misses the finite discrete-alpha oracle in37scenarios; the largest absolute modeled utility gap is88.8412. The two-round adaptive expansion leaves10oracle gaps. Against a prospectively hash-ordered control with the same number of unique assignment evaluations, expansion wins46, loses5 and ties45. Its no-loss relation to the initial strongest-two candidate set is by construction. No global optimality, real-network throughput, latency, MOS or runtime speedup claim follows.
+
+The objective uses the MP2 paper's bitrate/tail-penalty form in an explicitly authored independent single-Gaussian special case. It omits GMM fitting, temporal correlation, packet queues, QUIC, migration, partitions and stabilization. The source paper already acknowledges partitioning can weaken optimality; this is a bounded diagnostic and review application, not discovery of that fact. Exhaustive enumeration supplies a small-case certificate; it does not scale like the paper's deployed controller.
+
+The prospective independent checker recomputed254,016 nonempty AP-subset/alpha settings using math.erfc instead of scipy.ndtr, and all69,984assignment sums and selection paths. Controls and ties remain visible. Fresh output comparison is recorded separately. No Gmail or outreach.
