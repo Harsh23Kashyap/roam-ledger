@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect the cost and modeled utility of link pruning in a finite association search related to MP2."
+    />
+    <title>Roam Ledger — the links a search leaves out</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to association desk</a>
+    <header>
+      <a class="brand" href="#">ROAM / LEDGER</a>
+      <nav aria-label="Main">
+        <a href="#desk">Association desk</a><a href="#study">Study</a
+        ><button id="theme">Dark</button>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <div>
+          <p class="eyebrow">A finite search audit · related to MP2</p>
+          <h1>The links a search<br /><em>leaves out.</em></h1>
+          <p class="intro">
+            A fast link is only part of the decision. Other users share its
+            access point. Inspect what per-user pruning removes—and what a small
+            expansion recovers.
+          </p>
+          <a class="primary" href="#desk">Open the association desk ↗</a>
+        </div>
+        <div class="finding">
+          <p class="eyebrow">The registered finding</p>
+          <strong>37<span> / 96</span></strong>
+          <p>
+            Authored scenarios where strongest-two-link pruning missed the
+            finite search optimum.
+          </p>
+          <p class="fine">
+            Two adaptive expansion rounds left 10 gaps. These are modeled
+            outcomes, not measured Wi-Fi or VR performance.
+          </p>
+        </div>
+      </section>
+      <section id="desk" tabindex="-1">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / Association desk</p>
+            <h2>
+              Six users. Three access points.<br />Every assignment accounted
+              for.
+            </h2>
+          </div>
+          <p>
+            Select a saved scenario, compare search methods, then move a user to
+            inspect a different assignment.
+          </p>
+        </div>
+        <p id="loading" role="status">Loading the saved grid…</p>
+        <div id="error" hidden>
+          <h3>This scenario couldn’t be loaded.</h3>
+          <p>No score or export is available until complete evidence loads.</p>
+          <button id="retry">Try again</button>
+        </div>
+        <div id="app" hidden>
+          <div class="controls">
+            <label
+              >Rate family<select id="family">
+                <option value="0">Varied links</option>
+                <option value="1">Shared favorite</option>
+                <option value="2">Two favored APs</option>
+              </select></label
+            ><label
+              >Frame variability<select id="cv">
+                <option value="0.15">Low · CV 0.15</option>
+                <option value="0.6">High · CV 0.60</option>
+              </select></label
+            ><label>Fixed seed<select id="seed"></select></label>
+          </div>
+          <div class="desk-grid">
+            <div>
+              <div id="methods" role="group" aria-label="Search method"></div>
+              <p id="case-note" class="fine"></p>
+              <div id="topology" class="topology"></div>
+              <div id="moves" class="moves"></div>
+              <div class="actions">
+                <button id="undo" disabled>Undo move</button
+                ><button id="export" class="primary">
+                  Download this assignment
+                </button>
+              </div>
+              <p id="notice" role="status"></p>
+            </div>
+            <div class="score-panel">
+              <p class="eyebrow">Modeled utility · Mbps-weighted score</p>
+              <strong id="score">—</strong>
+              <p id="gap"></p>
+              <div id="bars"></div>
+              <p id="budget" class="fine"></p>
+            </div>
+          </div>
+          <div id="ap-details" class="ap-details"></div>
+          <details>
+            <summary>
+              Inspect the complete 729-assignment score landscape
+            </summary>
+            <p>
+              Each mark is one saved assignment. Select a mark to open it. All
+              scores use the same fixed alpha grid and declared Gaussian model.
+            </p>
+            <div id="landscape" class="landscape"></div>
+          </details>
+          <details>
+            <summary>See the two registered expansion choices</summary>
+            <div id="steps"></div>
+          </details>
+          <details>
+            <summary>Inspect the authored link-rate matrix</summary>
+            <div id="matrix" class="table-wrap"></div>
+          </details>
+        </div>
+      </section>
+      <section id="study">
+        <p class="eyebrow">02 / Evidence and limits</p>
+        <h2>A small exact certificate.<br />A clear boundary.</h2>
+        <p>
+          Related to Xu and colleagues’
+          <a href="https://www.usenix.org/conference/atc25/presentation/xu"
+            >Roaming Free in the VR World with MP2</a
+          >, coauthored by Songwu Lu (USENIX ATC 2025). The paper already
+          discusses the optimality cost of partitioning. This companion makes a
+          separate, bounded link-pruning tradeoff inspectable.
+        </p>
+        <details>
+          <summary>What ran and what was checked</summary>
+          <p>
+            96 authored scenarios, 729 assignments each, six users and three
+            APs. Each AP optimizes over 14 fixed alpha values. An independent
+            checker recomputed 254,016 nonempty subset/alpha scores and all
+            69,984 assignment totals. A fresh run produced identical result
+            bytes.
+          </p>
+          <p>
+            Strongest-two pruning missed the finite optimum in 37 cases; two
+            expansion rounds left 10. Against an equal unique-assignment budget
+            with a fixed hash order, expansion won 46, lost 5 and tied 45.
+            Expansion cannot lose to its included starting set by construction.
+            No runtime speedup is asserted.
+          </p>
+        </details>
+        <details>
+          <summary>The declared model and what it omits</summary>
+          <p>
+            Harmonic link capacity, equal time sharing and independent
+            single-Gaussian frame sizes form a transparent special case. The
+            objective uses the paper’s bitrate and weighted tail-penalty form at
+            20, 50 and 100 ms. These percentages are model probabilities.
+          </p>
+          <p>
+            No measured telemetry, GMM fitting, packet queues, interference,
+            QUIC, migration, geographic partitions, stabilization or user study
+            is reproduced. The small oracle and discrete alpha grid do not
+            establish a globally optimal deployed controller. The authors’
+            reported hardware improvements are not results of this study.
+          </p>
+        </details>
+        <a href="https://github.com/Harsh23Kashyap/roam-ledger"
+          >Source, frozen protocol and every saved outcome ↗</a
+        >
+      </section>
+    </main>
+    <footer>
+      Harsh Kashyap ·
+      <a href="mailto:harsh.kashyap2001@gmail.com"
+        >harsh.kashyap2001@gmail.com</a
+      >
+      <p>Authored network scenarios · no live network changes</p>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
